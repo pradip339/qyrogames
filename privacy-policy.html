@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <script>(function(){var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
+    <script>(function(){if(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')return;var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Privacy Policy - Qyro Games</title>
@@ -75,17 +75,20 @@
             border-radius: 10px;
         }
 
+
+
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(59, 130, 246, 0.8);
         }
-    </style>    <script src="/analytics.js"></script>
+    </style>
+    <script src="analytics.js"></script>
 </head>
 
 <body class="text-slate-200 min-h-screen flex flex-col antialiased">
 
     <nav class="sticky top-0 z-[100] w-full bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 decoration-none">
+            <a href="/" class="flex items-center gap-3 no-underline">
                 <span
                     class="text-primary font-extrabold text-3xl tracking-tight drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
                     <span class="italic text-white">QYRO</span> GAMES
@@ -94,95 +97,116 @@
         </div>
     </nav>
 
-
-    <main class="flex-1 max-w-4xl mx-auto px-8 md:px-12 py-12 w-full relative z-10">
+    <main class="flex-1 max-w-4xl mx-auto px-6 sm:px-8 md:px-12 py-10 md:py-14 w-full relative z-10">
         <div>
-            <h1 class="text-3xl md:text-5xl font-extrabold text-white text-center mb-4 tracking-tight">
-                Privacy Policy
-            </h1>
-            <p class="text-muted text-center text-sm mb-10">Last updated: March 2026</p>
+            <div class="text-center mb-10 md:mb-12">
+                <h1 class="text-3xl md:text-5xl font-extrabold text-white tracking-tight mb-3">
+                    Privacy Policy
+                </h1>
+                <p class="text-muted text-sm">Last Updated: March 2026</p>
+            </div>
 
             <div class="space-y-8 text-muted-foreground leading-relaxed text-sm md:text-base">
 
+                <!-- 1. Introduction -->
                 <section>
-                    <h2
-                        class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
-                        <i data-lucide="info" class="w-4 h-4 text-primary shrink-0"></i> Introduction
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-primary shrink-0"></i> 1. Introduction &amp; Commitment
                     </h2>
-                    <p>Welcome to Qyro Games. We are committed to protecting your personal privacy. This Privacy
-                        Policy explains how we collect, use, and safeguard information when you visit our website and
-                        play our games. By using Qyro Games, you agree to the terms outlined in this policy.</p>
+                    <p>
+                        Welcome to <strong>Qyro Games</strong> ("we," "our," or "us"). We value and respect your privacy. This Privacy Policy outlines how your data is handled when you visit our website (<a href="https://www.qyrogames.com" class="text-primary hover:underline">www.qyrogames.com</a>) and play our online HTML5 games.
+                    </p>
+                    <p class="mt-2.5">
+                        Our primary goal is to provide a safe, fun, and hassle-free instant gaming environment. We operate with a privacy-by-default approach, requiring zero user registrations or account creations to enjoy our games.
+                    </p>
                 </section>
 
+                <!-- 2. Information We Collect -->
                 <section>
-                    <h2
-                        class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
-                        <i data-lucide="database" class="w-4 h-4 text-primary shrink-0"></i> Information We Collect
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="database" class="w-5 h-5 text-primary shrink-0"></i> 2. Information We Collect
                     </h2>
-                    <p class="mb-3">Qyro Games does not require registration or login. We do not collect any personal
-                        identifying information such as your name, email address, or phone number during normal
-                        gameplay.</p>
-                    <p>We may collect non-personal, anonymous data such as browser type, device type, and general usage
-                        patterns through standard browser analytics tools solely to improve site performance and user
-                        experience.</p>
+                    <p class="mb-3">
+                        <strong>No Personal Information:</strong> We do not ask for, collect, or store personal identifying information such as your real name, physical address, email address, or phone number during normal gameplay.
+                    </p>
+                    <p>
+                        <strong>Technical &amp; Log Data:</strong> Like most web servers, our systems may automatically log non-identifiable technical data including your browser type, device operating system, language preferences, referring URLs, and approximate geographical region (country level). This telemetry is utilized solely to troubleshoot technical errors and optimize gameplay performance across devices.
+                    </p>
                 </section>
 
+                <!-- 3. Local Storage & Cookies -->
                 <section>
-                    <h2
-                        class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
-                        <i data-lucide="save" class="w-4 h-4 text-primary shrink-0"></i> Local Storage & Cookies
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="save" class="w-5 h-5 text-primary shrink-0"></i> 3. Local Storage &amp; Game Progress
                     </h2>
-                    <p class="mb-3">Some games on our platform use your browser's local storage to save your game
-                        progress, high scores, and settings. This data is stored entirely on your own device and is
-                        never transmitted to our servers.</p>
-                    <p>We may use essential cookies to ensure the website functions correctly. We do not use tracking
-                        cookies or third-party advertising cookies.</p>
+                    <p>
+                        Many of our web games utilize standard HTML5 Web Storage (Local Storage) directly on your device. This allows your high scores, game settings, and unlocked stages to be saved between sessions without sending any personal data to external servers. This data stays entirely local on your machine and can be cleared by you at any time via your browser settings.
+                    </p>
                 </section>
 
+                <!-- 4. Third-Party Advertising & Cookies (Google AdSense) -->
                 <section>
-                    <h2
-                        class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
-                        <i data-lucide="share-2" class="w-4 h-4 text-primary shrink-0"></i> Third-Party Services
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="cookie" class="w-5 h-5 text-primary shrink-0"></i> 4. Cookies &amp; Third-Party Advertising
                     </h2>
-                    <p>We may use third-party services (such as CDN providers for fonts or scripts) that may have their
-                        own privacy policies. We are not responsible for the privacy practices of these external
-                        services. We encourage you to review their respective privacy policies.</p>
+                    <p class="mb-3">
+                        To maintain Qyro Games as a completely free gaming platform for players worldwide, we partner with third-party advertising networks, including <strong>Google AdSense</strong>, to serve relevant advertisements when you visit our website.
+                    </p>
+                    <ul class="space-y-2 list-disc list-inside text-slate-300 mb-3">
+                        <li>Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this website or other websites on the internet.</li>
+                        <li>Google's use of advertising cookies enables it and its partners to serve ads to users based on their visit to our sites and/or other sites on the Internet.</li>
+                    </ul>
+                    <p>
+                        Users may opt out of personalized advertising by visiting Google's <a href="https://adssettings.google.com" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">Ads Settings</a> or by visiting <a href="https://www.aboutads.info" target="_blank" rel="noopener noreferrer" class="text-primary hover:underline font-medium">www.aboutads.info</a>.
+                    </p>
                 </section>
 
+                <!-- 5. Analytics & Third-Party Services -->
                 <section>
-                    <h2
-                        class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
-                        <i data-lucide="user-check" class="w-4 h-4 text-primary shrink-0"></i> Children's Privacy
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="bar-chart-2" class="w-5 h-5 text-primary shrink-0"></i> 5. Analytics &amp; Web Fonts
                     </h2>
-                    <p>Qyro Games is intended to be a safe and family-friendly platform. We do not knowingly collect
-                        any personal information from children under 13. If you believe a child has submitted personal
-                        information, please contact us immediately and we will remove it.</p>
+                    <p>
+                        We may use privacy-centric web analytics to monitor aggregate visitor traffic and identify broken game links. External CDNs (Content Delivery Networks) may be used to deliver fast, secure web fonts and script libraries. These service providers handle data according to their own independent privacy terms.
+                    </p>
                 </section>
 
+                <!-- 6. GDPR & CCPA Rights -->
                 <section>
-                    <h2
-                        class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
-                        <i data-lucide="refresh-cw" class="w-4 h-4 text-primary shrink-0"></i> Changes to This Policy
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="globe" class="w-5 h-5 text-primary shrink-0"></i> 6. User Rights (GDPR &amp; CCPA)
                     </h2>
-                    <p>We may update this Privacy Policy from time to time. Any changes will be posted on this page with
-                        an updated revision date. We encourage you to review this page periodically to stay informed
-                        about how we protect your information.</p>
+                    <p>
+                        Depending on your geographical location (e.g., European Economic Area or California), you may hold statutory rights regarding data transparency and non-discrimination. Because Qyro Games does not store personally identifiable user accounts, we do not sell or monetize personal user profiles.
+                    </p>
                 </section>
 
+                <!-- 7. Children's Privacy -->
                 <section>
-                    <h2
-                        class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
-                        <i data-lucide="mail" class="w-4 h-4 text-primary shrink-0"></i> Contact Us
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="user-check" class="w-5 h-5 text-primary shrink-0"></i> 7. Children's Online Privacy Protection
                     </h2>
-                    <p>If you have any questions or concerns about this Privacy Policy, please feel free to reach out
-                        through our <a href="/contact-us" class="text-primary underline font-medium">Contact Us</a>
-                        page.</p>
+                    <p>
+                        Qyro Games is designed to be family-friendly and accessible to general audiences. We comply with the requirements of COPPA (Children's Online Privacy Protection Act) and do not knowingly collect any personally identifiable information from children under the age of 13. If you believe any personal data has inadvertently been provided, please notify us immediately for prompt deletion.
+                    </p>
+                </section>
+
+                <!-- 8. Updates & Contact -->
+                <section>
+                    <h2 class="text-lg md:text-xl font-bold text-white mb-3 border-b border-white/10 pb-2 flex items-center gap-2">
+                        <i data-lucide="mail" class="w-5 h-5 text-primary shrink-0"></i> 8. Contact &amp; Policy Updates
+                    </h2>
+                    <p>
+                        We may update this Privacy Policy periodically to reflect emerging legal standards or operational adjustments. When changes are published, the "Last Updated" date above will be updated accordingly.
+                    </p>
+                    <p class="mt-2.5">
+                        If you have inquiries regarding our privacy standards or data handling, please contact us via our <a href="/contact-us" class="text-primary underline font-medium">Contact Us</a> page.
+                    </p>
                 </section>
 
             </div>
         </div>
     </main>
-
 
     <footer class="bg-background/90 backdrop-blur-md border-t border-white/10 mt-auto relative z-10">
         <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
@@ -217,7 +241,6 @@
                         <li><a href="/how-to-play"
                                 class="hover:text-primary hover:translate-x-1 inline-block transition-transform duration-300">How
                                 to Play</a></li>
-
                     </ul>
                 </div>
                 <div>
@@ -228,7 +251,7 @@
                                 Policy</a></li>
                         <li><a href="/terms-conditions"
                                 class="hover:text-primary hover:translate-x-1 inline-block transition-transform duration-300">Terms
-                                & Conditions</a></li>
+                                &amp; Conditions</a></li>
                     </ul>
                 </div>
             </div>
@@ -238,7 +261,48 @@
         </div>
     </footer>
 
-    <script>lucide.createIcons();</script>
+    <!-- Floating Back to Top Pill Button -->
+    <button id="backToTopBtn" aria-label="Scroll to top"
+        class="fixed bottom-6 right-6 z-50 bg-primary hover:bg-primary-dark active:scale-95 border border-white/10 hover:border-white/20 w-14 h-7 md:w-16 md:h-8 rounded-full shadow-sm flex items-center justify-center cursor-pointer transition-all duration-300 opacity-0 translate-y-4 pointer-events-none group">
+        <i data-lucide="chevron-up" class="w-5 h-5 stroke-[3] text-white group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+
+            const isLocalEnv = window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1' || 
+                               window.location.protocol === 'file:';
+
+            if (isLocalEnv) {
+                document.querySelectorAll('a[href="/"]').forEach(a => a.href = 'index.html');
+                document.querySelectorAll('a[href="/about-us"]').forEach(a => a.href = 'about-us.html');
+                document.querySelectorAll('a[href="/contact-us"]').forEach(a => a.href = 'contact-us.html');
+                document.querySelectorAll('a[href="/faq"]').forEach(a => a.href = 'faq.html');
+                document.querySelectorAll('a[href="/how-to-play"]').forEach(a => a.href = 'how-to-play.html');
+                document.querySelectorAll('a[href="/privacy-policy"]').forEach(a => a.href = 'privacy-policy.html');
+                document.querySelectorAll('a[href="/terms-conditions"]').forEach(a => a.href = 'terms-conditions.html');
+            }
+
+            const backToTopBtn = document.getElementById("backToTopBtn");
+            if (backToTopBtn) {
+                window.addEventListener("scroll", () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+                        backToTopBtn.classList.add("opacity-100", "translate-y-0");
+                    } else {
+                        backToTopBtn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+                        backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+                    }
+                }, { passive: true });
+
+                backToTopBtn.addEventListener("click", () => {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>

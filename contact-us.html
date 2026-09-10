@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <script>(function(){var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
+    <script>(function(){if(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')return;var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Contact Us - Qyro Games</title>
@@ -83,14 +83,15 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(59, 130, 246, 0.8);
         }
-    </style>    <script src="/analytics.js"></script>
+    </style>
+    <script src="analytics.js"></script>
 </head>
 
 <body class="text-slate-200 min-h-screen flex flex-col antialiased">
 
     <nav class="sticky top-0 z-[100] w-full bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 decoration-none">
+            <a href="/" class="flex items-center gap-3 no-underline">
                 <span
                     class="text-primary font-extrabold text-3xl tracking-tight drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
                     <span class="italic text-white">QYRO</span> GAMES
@@ -304,8 +305,47 @@
         </div>
     </footer>
 
+    <!-- Floating Back to Top Pill Button -->
+    <button id="backToTopBtn" aria-label="Scroll to top"
+        class="fixed bottom-6 right-6 z-50 bg-primary hover:bg-primary-dark active:scale-95 border border-white/10 hover:border-white/20 w-14 h-7 md:w-16 md:h-8 rounded-full shadow-sm flex items-center justify-center cursor-pointer transition-all duration-300 opacity-0 translate-y-4 pointer-events-none group">
+        <i data-lucide="chevron-up" class="w-5 h-5 stroke-[3] text-white group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
     <script>
-        lucide.createIcons();
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+
+            const isLocalEnv = window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1' || 
+                               window.location.protocol === 'file:';
+
+            if (isLocalEnv) {
+                document.querySelectorAll('a[href="/"]').forEach(a => a.href = 'index.html');
+                document.querySelectorAll('a[href="/about-us"]').forEach(a => a.href = 'about-us.html');
+                document.querySelectorAll('a[href="/contact-us"]').forEach(a => a.href = 'contact-us.html');
+                document.querySelectorAll('a[href="/faq"]').forEach(a => a.href = 'faq.html');
+                document.querySelectorAll('a[href="/how-to-play"]').forEach(a => a.href = 'how-to-play.html');
+                document.querySelectorAll('a[href="/privacy-policy"]').forEach(a => a.href = 'privacy-policy.html');
+                document.querySelectorAll('a[href="/terms-conditions"]').forEach(a => a.href = 'terms-conditions.html');
+            }
+
+            const backToTopBtn = document.getElementById("backToTopBtn");
+            if (backToTopBtn) {
+                window.addEventListener("scroll", () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+                        backToTopBtn.classList.add("opacity-100", "translate-y-0");
+                    } else {
+                        backToTopBtn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+                        backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+                    }
+                }, { passive: true });
+
+                backToTopBtn.addEventListener("click", () => {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+            }
+        });
     </script>
 </body>
 

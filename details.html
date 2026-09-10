@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <script>(function(){var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
-    <base href="/">
+    <script>(function(){if(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')return;var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
+    <script>if(location.protocol!=='file:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){document.write('<base href="/">');}</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Play Free Online Game - Qyro Games</title>
@@ -67,14 +67,38 @@
                 background-attachment: fixed;
             }
         }
-    </style>    <script src="/analytics.js"></script>
+
+        /* Custom scrollbar matching website theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #020617;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(59, 130, 246, 0.5);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(59, 130, 246, 0.8);
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(59, 130, 246, 0.5) #020617;
+        }
+    </style>
+    <script src="analytics.js"></script>
 </head>
 
 <body class="text-slate-200 min-h-screen flex flex-col antialiased">
 
     <nav class="sticky top-0 z-[100] w-full bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 decoration-none">
+            <a href="/" class="flex items-center gap-3 no-underline">
                 <span
                     class="text-primary font-extrabold text-3xl tracking-tight drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
                     <span class="italic text-white">QYRO</span> GAMES
@@ -87,50 +111,98 @@
 
         <div id="gameDetailCard" class="hidden">
 
-            <!-- Game Info Row -->
-            <section class="max-w-7xl mx-auto px-4 md:px-12 lg:px-20 py-12">
-                <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-12">
+            <!-- Main Content + Sidebar Layout (L-Shape Top) -->
+            <section class="max-w-7xl mx-auto px-4 md:px-12 lg:px-20 pt-8 md:pt-12 pb-6">
+                <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 md:gap-6 items-stretch">
 
-                    <div
-                        class="w-full max-w-[320px] md:flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 relative group">
-                        <img id="gameImage" src="" alt="Game Image"
-                            class="w-full aspect-square object-cover md:group-hover:scale-105 transition-transform duration-700">
+                    <!-- Left Column: Game Info, Tags, How to Play & Strategy (4 cols, flex flex-col with mt-auto bottom row) -->
+                    <div class="lg:col-span-4 flex flex-col justify-between">
+
+                        <div class="space-y-6">
+                            <!-- Game Hero Card -->
+                            <div class="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8 backdrop-blur-xl shadow-lg">
+                                <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 md:gap-8">
+                                    <div class="w-full sm:w-52 md:w-60 flex-shrink-0 rounded-2xl overflow-hidden border border-white/10 relative group shadow-inner">
+                                        <img id="gameImage" src="" alt="Game Image"
+                                            class="w-full aspect-square object-cover md:group-hover:scale-105 transition-transform duration-700">
+                                    </div>
+
+                                    <div class="w-full flex-1 flex flex-col items-start space-y-4">
+                                        <h1 id="gameTitle"
+                                            class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
+                                            Game Name
+                                        </h1>
+
+                                        <div id="categoryTags" class="flex flex-wrap gap-2"></div>
+
+                                        <p id="gameDesc" class="text-sm md:text-base text-muted-foreground leading-relaxed">
+                                            Description goes here.
+                                        </p>
+
+                                        <div class="w-full h-px bg-white/10 my-1"></div>
+
+                                        <button id="playBtn"
+                                            class="w-full sm:w-auto bg-primary md:hover:bg-primary-dark text-white px-8 py-3.5 rounded-full text-base md:text-lg font-extrabold shadow-md md:hover:shadow-lg transition-transform transform md:hover:-translate-y-1 flex items-center justify-center gap-3 cursor-pointer">
+                                            <i data-lucide="play" class="w-5 h-5 fill-white"></i> Play Now
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TAGS Section -->
+                            <div id="gameTagsSection" class="hidden">
+                                <div class="bg-white/5 border border-white/10 rounded-2xl p-4 md:p-5 backdrop-blur-xl shadow-md">
+                                    <h2 class="text-sm md:text-base font-bold text-white tracking-tight uppercase mb-3 flex items-center gap-2">
+                                        <i data-lucide="tag" class="w-4 h-4 text-primary"></i> Tags
+                                    </h2>
+                                    <div id="gameTagsContainer" class="flex flex-wrap gap-2 justify-start"></div>
+                                </div>
+                            </div>
+
+                            <!-- How to Play & Strategy Section -->
+                            <div id="gameHowToPlaySection" class="hidden">
+                                <div class="space-y-3">
+                                    <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center gap-2">
+                                        <i data-lucide="gamepad-2" class="w-5 h-5 text-primary"></i> How to Play &amp; Strategy
+                                    </h2>
+                                    <div id="gameHowToPlayContainer" class="space-y-2.5 md:space-y-3"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Horizontal Row Games (Pushed to bottom to align with Water Sort Puzzle) -->
+                        <div id="bottomGamesSection" class="hidden mt-auto pt-6">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="h-px flex-1 bg-white/10"></div>
+                                <h2 class="text-lg md:text-xl font-bold text-white tracking-tight whitespace-nowrap">
+                                    Explore More Games</h2>
+                                <div class="h-px flex-1 bg-white/10"></div>
+                            </div>
+                            <div id="bottomGamesGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-4 md:gap-6"></div>
+                        </div>
+
                     </div>
 
-                    <div class="w-full md:max-w-xl flex flex-col items-start space-y-5">
-
-                        <h1 id="gameTitle"
-                            class="text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-tight">
-                            Game Name
-                        </h1>
-
-                        <div id="categoryTags" class="flex flex-wrap gap-2"></div>
-
-                        <p id="gameDesc" class="text-sm md:text-base text-muted-foreground leading-relaxed">
-                            Description goes here.
-                        </p>
-
-                        <div class="w-full h-px bg-white/10 my-1"></div>
-
-                        <button id="playBtn"
-                            class="w-full sm:w-auto bg-primary md:hover:bg-primary-dark text-white px-8 py-4 rounded-full text-lg font-extrabold shadow-md md:hover:shadow-lg transition-transform transform md:hover:-translate-y-1 flex items-center justify-center gap-3">
-                            <i data-lucide="play" class="w-5 h-5 fill-white"></i> Play Now
-                        </button>
+                    <!-- Right Column: More Games Sidebar (1 col of 5-column grid) -->
+                    <div id="sidebarGamesSection" class="w-full lg:col-span-1 flex flex-col justify-between">
+                        <div id="sidebarGamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-1 gap-4 md:gap-6"></div>
                     </div>
+
                 </div>
             </section>
 
-            <!-- Related Games Section -->
-            <div id="relatedGamesSection" class="hidden">
-                <section class="max-w-7xl mx-auto px-4 md:px-12 lg:px-20 pb-12">
-                    <div class="flex items-center gap-4 mb-8">
-                        <div class="h-px flex-1 bg-white/10"></div>
-                        <h2 class="text-xl md:text-2xl font-bold text-white tracking-tight whitespace-nowrap">
-                            Explore More Games</h2>
-                        <div class="h-px flex-1 bg-white/10"></div>
-                    </div>
-                    <div id="relatedGamesGrid"
-                        class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
+            <!-- FAQ Section (4-column width matching the 4 game cards above, right side blank) -->
+            <div id="gameFaqSection">
+                <section class="max-w-7xl mx-auto px-4 md:px-12 lg:px-20 pb-16 pt-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 md:gap-6">
+                        <div class="lg:col-span-4">
+                            <div class="mb-4">
+                                <h2 class="text-lg md:text-xl font-bold text-white tracking-tight flex items-center gap-2">
+                                    <i data-lucide="help-circle" class="w-5 h-5 text-primary"></i> FAQ
+                                </h2>
+                            </div>
+                            <div id="faqAccordionContainer" class="space-y-2.5 md:space-y-3"></div>
+                        </div>
                     </div>
                 </section>
             </div>
@@ -195,6 +267,12 @@
         </div>
     </footer>
 
+    <!-- Floating Back to Top Pill Button -->
+    <button id="backToTopBtn" aria-label="Scroll to top"
+        class="fixed bottom-6 right-6 z-50 bg-primary hover:bg-primary-dark active:scale-95 border border-white/10 hover:border-white/20 w-14 h-7 md:w-16 md:h-8 rounded-full shadow-sm flex items-center justify-center cursor-pointer transition-all duration-300 opacity-0 translate-y-4 pointer-events-none group">
+        <i data-lucide="chevron-up" class="w-5 h-5 stroke-[3] text-white group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
     <script src="games.js"></script>
     <script>
         window.addEventListener('load', () => {
@@ -214,6 +292,20 @@
 
             console.log("Slug detected:", slug);
 
+            const isLocalEnv = window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1' || 
+                               window.location.protocol === 'file:';
+
+            if (isLocalEnv) {
+                document.querySelectorAll('a[href="/"]').forEach(a => a.href = 'index.html');
+                document.querySelectorAll('a[href="/about-us"]').forEach(a => a.href = 'about-us.html');
+                document.querySelectorAll('a[href="/contact-us"]').forEach(a => a.href = 'contact-us.html');
+                document.querySelectorAll('a[href="/faq"]').forEach(a => a.href = 'faq.html');
+                document.querySelectorAll('a[href="/how-to-play"]').forEach(a => a.href = 'how-to-play.html');
+                document.querySelectorAll('a[href="/privacy-policy"]').forEach(a => a.href = 'privacy-policy.html');
+                document.querySelectorAll('a[href="/terms-conditions"]').forEach(a => a.href = 'terms-conditions.html');
+            }
+
             if (slug && typeof gamesList !== 'undefined') {
                 const game = gamesList.find(g => g.slug === slug);
 
@@ -228,7 +320,7 @@
                     if (game.category) {
                         game.category.forEach(cat => {
                             const a = document.createElement('a');
-                            a.href = `/${cat.toLowerCase()}`;
+                            a.href = isLocalEnv ? `index.html?category=${cat.toLowerCase()}` : `/${cat.toLowerCase()}`;
                             a.className = 'px-3 py-1 bg-white/10 border border-white/20 rounded-full text-xs font-bold text-white tracking-wide uppercase hover:bg-primary/20 hover:border-primary/50 transition-all duration-300 cursor-pointer';
                             a.textContent = cat;
                             tagsContainer.appendChild(a);
@@ -236,7 +328,7 @@
                     }
 
                     document.getElementById('playBtn').addEventListener('click', () => {
-                        window.location.href = `/game/${game.slug}`;
+                        window.location.href = isLocalEnv ? `games/${game.slug}/index.html` : `/game/${game.slug}`;
                     });
 
                     card.classList.remove('hidden');
@@ -256,48 +348,230 @@
                     document.getElementById('twDesc').setAttribute('content', gameDesc.substring(0, 160));
                     document.getElementById('twImage').setAttribute('content', gameImg);
 
-                    // Related Games
-                    const related = gamesList
-                        .filter(g => g.slug !== slug)
-                        .sort(() => Math.random() - 0.5)
-                        .slice(0, 5);
+                    // Render Game Tags if present
+                    const tagsSection = document.getElementById('gameTagsSection');
+                    const tagsContainerEl = document.getElementById('gameTagsContainer');
+                    if (game.tags && game.tags.length > 0 && tagsSection && tagsContainerEl) {
+                        tagsContainerEl.innerHTML = '';
+                        game.tags.forEach(t => {
+                            const tagPill = document.createElement('span');
+                            tagPill.className = 'px-3 py-1 rounded-full text-xs font-medium transition-all duration-300 backdrop-blur-md border border-white/10 hover:border-primary/40 hover:text-white bg-white/5 text-slate-300 cursor-default select-none';
+                            tagPill.textContent = t;
+                            tagsContainerEl.appendChild(tagPill);
+                        });
+                        tagsSection.classList.remove('hidden');
+                    } else if (tagsSection) {
+                        tagsSection.classList.add('hidden');
+                    }
 
-                    if (related.length > 0) {
-                        const section = document.getElementById('relatedGamesSection');
-                        const grid = document.getElementById('relatedGamesGrid');
-                        section.classList.remove('hidden');
+                    // Render How to Play & Strategy Accordions
+                    const howToPlaySection = document.getElementById('gameHowToPlaySection');
+                    const howToPlayContainerEl = document.getElementById('gameHowToPlayContainer');
+                    if (game.howToPlay && game.howToPlay.length > 0 && howToPlaySection && howToPlayContainerEl) {
+                        howToPlayContainerEl.innerHTML = '';
+                        game.howToPlay.forEach(item => {
+                            const cardItem = document.createElement('div');
+                            cardItem.className = 'bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group';
+                            cardItem.innerHTML = `
+                                <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleDetailsAccordion(this)">
+                                    <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">${item.title}</span>
+                                    <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                                </button>
+                                <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                                    ${item.content}
+                                </div>
+                            `;
+                            howToPlayContainerEl.appendChild(cardItem);
+                        });
+                        howToPlaySection.classList.remove('hidden');
+                    } else if (howToPlaySection) {
+                        howToPlaySection.classList.add('hidden');
+                    }
 
-                        related.forEach((relGame, index) => {
+                    // Render FAQs (12 questions from user spec)
+                    const faqContainer = document.getElementById('faqAccordionContainer');
+                    if (faqContainer) {
+                        const faqsList = [
+                            {
+                                q: "Are these games completely free to play?",
+                                a: "Yes, 100% free! Every single game in the Qyro Games library is completely free to play with no hidden fees, subscriptions, or paywalls. We believe that everyone should have access to great entertainment without worrying about costs."
+                            },
+                            {
+                                q: "Do I need to download or install an app to play?",
+                                a: "No downloads or installations are required! All of our games are built using modern HTML5 and Canvas technologies, which means you can play them instantly directly in your web browser on your phone, tablet, or desktop computer."
+                            },
+                            {
+                                q: "Do I need to create an account or sign up?",
+                                a: "No account creation or sign-up is required. We respect your privacy and your time. You can simply visit Qyro Games, tap on any game you like, and start playing immediately and anonymously."
+                            },
+                            {
+                                q: "Can I play games on mobile phones and tablets?",
+                                a: "Yes! Our platform and games are deeply optimized for touch controls on Android smartphones, iPhones, iPads, and tablets, as well as desktop PCs with mouse and keyboard controls. The interface responds smoothly like a native mobile app."
+                            },
+                            {
+                                q: "Will my game progress and high scores be saved?",
+                                a: "Yes! Most of our games automatically save your high scores, unlocked levels, and progression data locally in your browser storage so you can resume playing anytime on the same device. (Tip: avoid playing in incognito or private browsing mode if you want your scores saved long-term)."
+                            },
+                            {
+                                q: "What type of games are available on Qyro Games?",
+                                a: "Qyro Games offers a rich library of instant-play HTML5 games across popular genres including arcade classics, brain-teasing logic puzzles, action, racing, casual match-3, and strategy games suitable for players of all ages."
+                            },
+                            {
+                                q: "Are the games safe and family-friendly for kids?",
+                                a: "Yes! We carefully curate family-friendly games that are safe, secure, and enjoyable for children, teenagers, and adults alike, with no harmful, violent, or inappropriate content."
+                            },
+                            {
+                                q: "Where do the games come from?",
+                                a: "Our games are created by talented indie developers and our in-house gaming studio using modern web standards, guaranteeing fast loading times, smooth 60 FPS performance, and high security."
+                            },
+                            {
+                                q: "Why is a game not loading or running slow?",
+                                a: "If a game is slow or failing to load, try refreshing your browser, clearing your browser cache, or verifying your internet connection. Ensuring your browser is up to date and disabling aggressive browser adblockers or hardware acceleration conflicts can also help."
+                            },
+                            {
+                                q: "Are new games added regularly?",
+                                a: "Yes! We continually update our catalog with fresh, exciting HTML5 games, new levels, and enhanced features on a regular basis to keep your gaming experience exciting."
+                            },
+                            {
+                                q: "Can I share games and challenge my friends?",
+                                a: "Absolutely! Simply copy the URL of your favorite game page or use the share options to challenge your friends and family to beat your personal best and high scores."
+                            },
+                            {
+                                q: "Do the games contain advertisements?",
+                                a: "To keep every game on Qyro Games 100% free for players worldwide, we display occasional non-intrusive banner advertisements that help cover our server hosting costs and support game creators."
+                            }
+                        ];
+
+                        faqContainer.innerHTML = '';
+                        faqsList.forEach(faq => {
                             const item = document.createElement('div');
-                            const mobileVisibility = index === 4 ? 'hidden lg:flex' : 'flex';
+                            item.className = 'bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group';
+                            item.innerHTML = `
+                                <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleDetailsAccordion(this)">
+                                    <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">${faq.q}</span>
+                                    <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                                </button>
+                                <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                                    ${faq.a}
+                                </div>
+                            `;
+                            faqContainer.appendChild(item);
+                        });
+                    }
+                    if (typeof lucide !== 'undefined') {
+                        lucide.createIcons();
+                    }
 
-                            item.className = `group w-full max-w-sm mx-auto border border-white/20 rounded-3xl overflow-hidden cursor-pointer bg-white/5 backdrop-blur-xl md:hover:bg-white/10 md:hover:border-primary/50 shadow-lg transition-all duration-300 ${mobileVisibility} flex-col items-center justify-center p-2`;
+                    // Render Other Games in L-Type Layout (Sidebar + Bottom Row)
+                    const otherGames = gamesList.filter(g => g.slug !== slug);
 
+                    // 1. Right Sidebar Games (1 Column: 4 cards, exact same size as bottom cards)
+                    const sidebarGames = otherGames.slice(0, 4);
+                    const sidebarGrid = document.getElementById('sidebarGamesGrid');
+                    if (sidebarGrid && sidebarGames.length > 0) {
+                        sidebarGrid.innerHTML = '';
+                        sidebarGames.forEach(relGame => {
+                            const item = document.createElement('div');
+                            item.className = 'group w-full mx-auto border border-white/20 rounded-3xl overflow-hidden cursor-pointer bg-white/5 backdrop-blur-xl md:hover:bg-white/10 md:hover:border-primary/50 shadow-lg transition-all duration-300 flex flex-col items-center justify-center p-2';
                             item.innerHTML = `
                                 <div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-inner">
                                     <img src="${relGame.imgUrl}" alt="${relGame.name}" loading="lazy"
                                         class="w-full h-full object-cover md:group-hover:scale-[1.07] transition-transform duration-500">
                                 </div>
                                 <div class="w-full text-center pt-3 pb-1 md:pt-4 md:pb-2">
-                                    <h3 class="font-medium md:font-extrabold text-white text-base md:text-lg md:tracking-wide drop-shadow-sm md:group-hover:text-primary transition-colors">${relGame.name}</h3>
+                                    <h3 class="font-medium md:font-extrabold text-white text-base md:text-lg md:tracking-wide drop-shadow-sm md:group-hover:text-primary transition-colors px-1 truncate">${relGame.name}</h3>
                                 </div>
                             `;
-
                             item.addEventListener('click', () => {
-                                window.location.href = `/details/${relGame.slug}`;
+                                window.location.href = isLocalEnv ? `details.html?game=${relGame.slug}` : `/details/${relGame.slug}`;
                             });
-                            grid.appendChild(item);
+                            sidebarGrid.appendChild(item);
                         });
+                    }
+
+                    // 2. Horizontal Games (4 games filling the empty space below How to Play)
+                    const bottomGames = otherGames.slice(4, 8);
+                    if (bottomGames.length > 0) {
+                        const section = document.getElementById('bottomGamesSection');
+                        const grid = document.getElementById('bottomGamesGrid');
+                        if (section && grid) {
+                            section.classList.remove('hidden');
+                            grid.innerHTML = '';
+                            bottomGames.forEach(relGame => {
+                                const item = document.createElement('div');
+                                item.className = 'group w-full mx-auto border border-white/20 rounded-3xl overflow-hidden cursor-pointer bg-white/5 backdrop-blur-xl md:hover:bg-white/10 md:hover:border-primary/50 shadow-lg transition-all duration-300 flex flex-col items-center justify-center p-2';
+                                item.innerHTML = `
+                                    <div class="relative w-full aspect-square rounded-2xl overflow-hidden shadow-inner">
+                                        <img src="${relGame.imgUrl}" alt="${relGame.name}" loading="lazy"
+                                            class="w-full h-full object-cover md:group-hover:scale-[1.07] transition-transform duration-500">
+                                    </div>
+                                    <div class="w-full text-center pt-3 pb-1 md:pt-4 md:pb-2">
+                                        <h3 class="font-medium md:font-extrabold text-white text-base md:text-lg md:tracking-wide drop-shadow-sm md:group-hover:text-primary transition-colors px-1 truncate">${relGame.name}</h3>
+                                    </div>
+                                `;
+                                item.addEventListener('click', () => {
+                                    window.location.href = isLocalEnv ? `details.html?game=${relGame.slug}` : `/details/${relGame.slug}`;
+                                });
+                                grid.appendChild(item);
+                            });
+                        }
+                    }
+
+                    if (typeof lucide !== 'undefined') {
+                        lucide.createIcons();
                     }
                 } else {
                     console.error("Game not found for slug:", slug);
-                    statusMessage.innerHTML = `<span class="text-red-500">Game Not Found</span><br><a href="/" class="text-primary underline text-sm">Return Home</a>`;
+                    window.location.href = isLocalEnv ? "404.html" : "/404";
+                    return;
                 }
             } else {
                 console.error("No slug or gamesList undefined. Slug:", slug, "gamesList:", typeof gamesList);
-                statusMessage.innerHTML = `<span class="text-red-500">No Game Selected</span><br><a href="index.html" class="text-primary underline text-sm">Return Home</a>`;
+                window.location.href = isLocalEnv ? "404.html" : "/404";
+                return;
             }
         });
+
+        function toggleDetailsAccordion(btn) {
+            const container = btn.closest('#gameHowToPlayContainer') || btn.closest('#faqAccordionContainer') || btn.parentElement.parentElement;
+            const content = btn.nextElementSibling;
+            const chevron = btn.querySelector('.icon-chevron');
+            const isCurrentlyOpen = !content.classList.contains('hidden');
+
+            if (container) {
+                container.querySelectorAll('.icon-chevron').forEach(icon => {
+                    icon.classList.remove('rotate-180');
+                    const c = icon.closest('button').nextElementSibling;
+                    if (c) c.classList.add('hidden');
+                });
+            }
+
+            if (!isCurrentlyOpen) {
+                content.classList.remove('hidden');
+                if (chevron) chevron.classList.add('rotate-180');
+            }
+        }
+
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 250) {
+                    backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
     </script>
 </body>
 

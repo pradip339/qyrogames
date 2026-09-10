@@ -2,8 +2,8 @@
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <script>(function () { var p = location.pathname, l = p.toLowerCase(); if (p !== l) location.replace(l + location.search + location.hash); })();</script>
-    <base href="/">
+    <script>(function () { if (location.protocol === 'file:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1') return; var p = location.pathname, l = p.toLowerCase(); if (p !== l) location.replace(l + location.search + location.hash); })();</script>
+    <script>if (location.protocol !== 'file:') { document.write('<base href="/">'); }</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Qyro Games - Free Online HTML5 Games | Play Instantly</title>
@@ -97,7 +97,7 @@
             background: rgba(59, 130, 246, 0.8);
         }
     </style>
-    <script src="/analytics.js"></script>
+    <script src="analytics.js"></script>
 </head>
 
 <body class="text-slate-200 min-h-screen flex flex-col antialiased">
@@ -154,6 +154,93 @@
             <div id="gamesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 md:gap-6">
 
             </div>
+
+            <!-- Qyro Games About & Editorial Content Section -->
+            <section class="mt-12">
+                <div class="mb-4">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                        <span class="italic text-primary">QYRO</span> GAMES
+                    </h2>
+                </div>
+
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-6">
+                    Welcome to <strong>Qyro Games</strong>, your premier destination for high-quality, free-to-play online HTML5 games. We bring you an ever-growing universe of browser-based games that launch in an instant without installations, file downloads, or cumbersome sign-ups. Enjoy seamless, lag-free gameplay whether you are playing on a mobile phone, tablet, laptop, or desktop computer.
+                </p>
+
+                <!-- Feature Highlights Grid (Game Card Theme) -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-8">
+                    <div class="bg-white/5 border border-white/15 rounded-2xl p-5 hover:bg-white/10 hover:border-primary/50 transition-all duration-300">
+                        <div class="flex items-center gap-2.5 mb-2 text-blue-400 font-bold text-base sm:text-lg">
+                            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+                            <span>Instant Play</span>
+                        </div>
+                        <p class="text-muted text-xs sm:text-sm leading-relaxed">
+                            No downloads or wait times. Simply tap any game to start playing directly in your browser with optimized loading speeds.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/15 rounded-2xl p-5 hover:bg-white/10 hover:border-primary/50 transition-all duration-300">
+                        <div class="flex items-center gap-2.5 mb-2 text-sky-400 font-bold text-base sm:text-lg">
+                            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                            <span>Cross-Platform</span>
+                        </div>
+                        <p class="text-muted text-xs sm:text-sm leading-relaxed">
+                            Designed with responsive touch controls and keyboard layouts, providing smooth 60 FPS performance on iOS, Android, and PC.
+                        </p>
+                    </div>
+
+                    <div class="bg-white/5 border border-white/15 rounded-2xl p-5 hover:bg-white/10 hover:border-primary/50 transition-all duration-300">
+                        <div class="flex items-center gap-2.5 mb-2 text-emerald-400 font-bold text-base sm:text-lg">
+                            <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
+                            <span>100% Free & Safe</span>
+                        </div>
+                        <p class="text-muted text-xs sm:text-sm leading-relaxed">
+                            Safe, clean, and family-friendly gaming. We maintain rigorous standards for player privacy and enjoyable browser experiences.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Informational Content Sections -->
+                <div class="space-y-6 text-slate-300 text-sm sm:text-base leading-relaxed border-t border-white/10 pt-6">
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-3 flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-blue-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            <span>Diverse Gaming Categories</span>
+                        </h3>
+                        <p class="text-muted text-sm leading-relaxed mb-4">
+                            Our game library caters to every type of player. From quick casual distractions to tactical mind sports, there is always something exciting to play:
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+                            <div class="p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-primary/40 transition-all duration-300">
+                                <strong class="text-white block mb-1">🧩 Puzzle & Brain Games</strong>
+                                <span class="text-muted">Sharpen your mind and problem-solving skills with popular logic titles like <em>Water Sort Puzzle</em>, <em>2048</em>, and <em>Block Puzzle</em>.</span>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-primary/40 transition-all duration-300">
+                                <strong class="text-white block mb-1">⚡ Arcade & Action</strong>
+                                <span class="text-muted">Put your reflexes to the test with fast-paced classics including <em>Flappy Bird</em>, <em>Doodle Jump</em>, and <em>Jetpack Joyride</em>.</span>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-primary/40 transition-all duration-300">
+                                <strong class="text-white block mb-1">🍬 Match-3 & Casual</strong>
+                                <span class="text-muted">Relax with colorful, satisfying challenges like <em>Bubble Shooter</em>, <em>Candy Crush</em>, and <em>Fruit Ninja</em>.</span>
+                            </div>
+                            <div class="p-4 bg-white/5 rounded-2xl border border-white/10 hover:bg-white/10 hover:border-primary/40 transition-all duration-300">
+                                <strong class="text-white block mb-1">♟️ Strategy & Board Classics</strong>
+                                <span class="text-muted">Plan your winning moves against smart AI or friends in timeless strategic games like <em>Chess</em>, <em>Solitaire</em>, and <em>Tic Tac Toe</em>.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h3 class="text-lg sm:text-xl font-bold text-white mb-2 flex items-center gap-2.5">
+                            <svg class="w-5 h-5 text-blue-400 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+                            <span>Comprehensive Guides & Pro Tips</span>
+                        </h3>
+                        <p class="text-muted text-sm leading-relaxed">
+                            Every title on Qyro Games comes complete with a dedicated game details page featuring clear instructions, controls breakdowns, and strategic pro tips. Whether you are aiming to beat a personal best or master advanced combo chains, our detailed guides give you the edge you need to reach top scores.
+                        </p>
+                    </div>
+                </div>
+            </section>
 
         </section>
     </main>
@@ -226,10 +313,50 @@
         </div>
     </footer>
 
+    <!-- Floating Back to Top Pill Button -->
+    <button id="backToTopBtn" aria-label="Scroll to top"
+        class="fixed bottom-6 right-6 z-50 bg-primary hover:bg-primary-dark active:scale-95 border border-white/10 hover:border-white/20 w-14 h-7 md:w-16 md:h-8 rounded-full shadow-sm flex items-center justify-center cursor-pointer transition-all duration-300 opacity-0 translate-y-4 pointer-events-none group">
+        <i data-lucide="chevron-up" class="w-5 h-5 stroke-[3] text-white group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
     <script src="games.js"></script>
 
     <script>
         lucide.createIcons();
+
+        const isLocalEnv = window.location.hostname === 'localhost' || 
+                           window.location.hostname === '127.0.0.1' || 
+                           window.location.protocol === 'file:';
+
+        if (isLocalEnv) {
+            document.querySelectorAll('a[href="/about-us"]').forEach(a => a.href = 'about-us.html');
+            document.querySelectorAll('a[href="/contact-us"]').forEach(a => a.href = 'contact-us.html');
+            document.querySelectorAll('a[href="/faq"]').forEach(a => a.href = 'faq.html');
+            document.querySelectorAll('a[href="/how-to-play"]').forEach(a => a.href = 'how-to-play.html');
+            document.querySelectorAll('a[href="/privacy-policy"]').forEach(a => a.href = 'privacy-policy.html');
+            document.querySelectorAll('a[href="/terms-conditions"]').forEach(a => a.href = 'terms-conditions.html');
+        }
+
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 250) {
+                    backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
 
         // Mobile menu toggle
         const menuBtn = document.getElementById('menuBtn');

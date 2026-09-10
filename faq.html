@@ -1,8 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <script>(function(){var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
+    <script>(function(){if(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')return;var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
+    <script>if(location.protocol!=='file:'&&location.hostname!=='localhost'&&location.hostname!=='127.0.0.1'){document.write('<base href="/">');}</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>FAQ - Qyro Games</title>
@@ -83,14 +84,14 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(59, 130, 246, 0.8);
         }
-    </style>    <script src="/analytics.js"></script>
+    </style>    <script src="analytics.js"></script>
 </head>
 
 <body class="text-slate-200 min-h-screen flex flex-col antialiased">
 
     <nav class="sticky top-0 z-[100] w-full bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 decoration-none">
+            <a href="/" class="flex items-center gap-3 no-underline">
                 <span
                     class="text-primary font-extrabold text-3xl tracking-tight drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
                     <span class="italic text-white">QYRO</span> GAMES
@@ -110,106 +111,140 @@
                 <p>Find answers to the most common questions about playing on Qyro Games below.</p>
             </div>
 
-            <div class="space-y-4">
+            <div class="space-y-2.5 md:space-y-3">
 
-                <div
-                    class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 shadow-md md:hover:shadow-glow-sm group">
-                    <button
-                        class="w-full px-5 py-4 md:px-6 md:py-5 flex items-center justify-between text-left focus:outline-none"
-                        onclick="toggleFaq(this)">
-                        <span
-                            class="font-bold text-white text-base md:text-lg md:group-hover:text-primary transition-colors pr-4">Are
-                            these games completely free to play?</span>
-                        <i data-lucide="chevron-down"
-                            class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                <!-- FAQ 1 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Are these games completely free to play?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div
-                        class="hidden px-5 pb-4 pt-0 md:px-6 md:pb-5 text-muted-foreground text-sm md:text-base border-t border-white/5 mt-2 pt-4">
-                        <p>Yes, absolutely! Every single game in the Qyro Games library is 100% free to play. We
-                            believe that everyone should have access to great entertainment without worrying about
-                            hidden costs, subscriptions, or paywalls.</p>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Yes, 100% free! Every single game in the Qyro Games library is completely free to play with no hidden fees, subscriptions, or paywalls. We believe that everyone should have access to great entertainment without worrying about costs.</p>
                     </div>
                 </div>
 
-
-                <div
-                    class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 shadow-md md:hover:shadow-glow-sm group">
-                    <button
-                        class="w-full px-5 py-4 md:px-6 md:py-5 flex items-center justify-between text-left focus:outline-none"
-                        onclick="toggleFaq(this)">
-                        <span
-                            class="font-bold text-white text-base md:text-lg md:group-hover:text-primary transition-colors pr-4">Do
-                            I need to download an app to play?</span>
-                        <i data-lucide="chevron-down"
-                            class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                <!-- FAQ 2 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Do I need to download or install an app to play?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div
-                        class="hidden px-5 pb-4 pt-0 md:px-6 md:pb-5 text-muted-foreground text-sm md:text-base border-t border-white/5 mt-2 pt-4">
-                        <p>No downloads or installations are required! All of our games are built using modern HTML5
-                            technology, which means you can play them instantly directly in your web browser on your
-                            phone, tablet, or desktop computer.</p>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>No downloads or installations are required! All of our games are built using modern HTML5 and Canvas technologies, which means you can play them instantly directly in your web browser on your phone, tablet, or desktop computer.</p>
                     </div>
                 </div>
 
-
-                <div
-                    class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 shadow-md md:hover:shadow-glow-sm group">
-                    <button
-                        class="w-full px-5 py-4 md:px-6 md:py-5 flex items-center justify-between text-left focus:outline-none"
-                        onclick="toggleFaq(this)">
-                        <span
-                            class="font-bold text-white text-base md:text-lg md:group-hover:text-primary transition-colors pr-4">Do
-                            I need to create an account?</span>
-                        <i data-lucide="chevron-down"
-                            class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                <!-- FAQ 3 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Do I need to create an account or sign up?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div
-                        class="hidden px-5 pb-4 pt-0 md:px-6 md:pb-5 text-muted-foreground text-sm md:text-base border-t border-white/5 mt-2 pt-4">
-                        <p>No account creation or sign-up is required. We respect your privacy and your time. You can
-                            simply visit Qyro Games, tap on a game you like, and start playing immediately
-                            anonymously.</p>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>No account creation or sign-up is required. We respect your privacy and your time. You can simply visit Qyro Games, tap on any game you like, and start playing immediately and anonymously.</p>
                     </div>
                 </div>
 
-
-                <div
-                    class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 shadow-md md:hover:shadow-glow-sm group">
-                    <button
-                        class="w-full px-5 py-4 md:px-6 md:py-5 flex items-center justify-between text-left focus:outline-none"
-                        onclick="toggleFaq(this)">
-                        <span
-                            class="font-bold text-white text-base md:text-lg md:group-hover:text-primary transition-colors pr-4">Can
-                            I play the games on my mobile phone?</span>
-                        <i data-lucide="chevron-down"
-                            class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                <!-- FAQ 4 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Can I play games on mobile phones and tablets?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div
-                        class="hidden px-5 pb-4 pt-0 md:px-6 md:pb-5 text-muted-foreground text-sm md:text-base border-t border-white/5 mt-2 pt-4">
-                        <p>Yes! Our platform and the games on it are deeply optimized to run smoothly on just about any
-                            modern mobile device. The entire interface is built to look and react like a premium native
-                            mobile application right in your Safari or Chrome browser.</p>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Yes! Our platform and games are deeply optimized for touch controls on Android smartphones, iPhones, iPads, and tablets, as well as desktop PCs with mouse and keyboard controls. The interface responds smoothly like a native mobile app.</p>
                     </div>
                 </div>
 
-
-                <div
-                    class="bg-white/5 backdrop-blur-xl border border-white/10 rounded-2xl overflow-hidden transition-all duration-300 shadow-md md:hover:shadow-glow-sm group">
-                    <button
-                        class="w-full px-5 py-4 md:px-6 md:py-5 flex items-center justify-between text-left focus:outline-none"
-                        onclick="toggleFaq(this)">
-                        <span
-                            class="font-bold text-white text-base md:text-lg md:group-hover:text-primary transition-colors pr-4">Will
-                            my game progress be saved?</span>
-                        <i data-lucide="chevron-down"
-                            class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                <!-- FAQ 5 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Will my game progress and high scores be saved?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
                     </button>
-                    <div
-                        class="hidden px-5 pb-4 pt-0 md:px-6 md:pb-5 text-muted-foreground text-sm md:text-base border-t border-white/5 mt-2 pt-4">
-                        <p>Usually, yes! Most of our games utilize local browser storage to automatically save your high
-                            scores, unlocked levels, and progression data automatically. Make sure you don't play in
-                            incognito/private browsing mode if you want your scores saved long-term.</p>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Yes! Most of our games automatically save your high scores, unlocked levels, and progression data locally in your browser storage so you can resume playing anytime on the same device. (Tip: avoid playing in incognito or private browsing mode if you want your scores saved long-term).</p>
                     </div>
                 </div>
+
+                <!-- FAQ 6 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">What type of games are available on Qyro Games?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Qyro Games offers a rich library of instant-play HTML5 games across popular genres including arcade classics, brain-teasing logic puzzles, action, racing, casual match-3, and strategy games suitable for players of all ages.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 7 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Are the games safe and family-friendly for kids?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Yes! We carefully curate family-friendly games that are safe, secure, and enjoyable for children, teenagers, and adults alike, with no harmful, violent, or inappropriate content.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 8 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Where do the games come from?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Our games are created by talented indie developers and our in-house gaming studio using modern web standards, guaranteeing fast loading times, smooth 60 FPS performance, and high security.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 9 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Why is a game not loading or running slow?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>If a game is slow or failing to load, try refreshing your browser, clearing your browser cache, or verifying your internet connection. Ensuring your browser is up to date and disabling aggressive browser adblockers or hardware acceleration conflicts can also help.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 10 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Are new games added regularly?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Yes! We continually update our catalog with fresh, exciting HTML5 games, new levels, and enhanced features on a regular basis to keep your gaming experience exciting.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 11 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Can I share games and challenge my friends?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>Absolutely! Simply copy the URL of your favorite game page or use the share options to challenge your friends and family to beat your personal best and high scores.</p>
+                    </div>
+                </div>
+
+                <!-- FAQ 12 -->
+                <div class="bg-white/5 backdrop-blur-xl border border-white/10 md:hover:border-primary/40 rounded-xl overflow-hidden transition-all duration-300 group">
+                    <button class="w-full px-4 py-2.5 md:px-5 md:py-3 flex items-center justify-between text-left focus:outline-none transition-colors cursor-pointer" onclick="toggleFaq(this)">
+                        <span class="font-semibold text-white text-sm md:text-base md:group-hover:text-primary transition-colors pr-3">Do the games contain advertisements?</span>
+                        <i data-lucide="chevron-down" class="icon-chevron w-5 h-5 text-primary transition-transform duration-300 shrink-0"></i>
+                    </button>
+                    <div class="hidden px-4 pb-4 pt-1 md:px-5 md:pb-4 text-muted-foreground text-xs md:text-sm border-t border-white/5 mt-0.5 leading-relaxed">
+                        <p>To keep every game on Qyro Games 100% free for players worldwide, we display occasional non-intrusive banner advertisements that help cover our server hosting costs and support game creators.</p>
+                    </div>
+                </div>
+
             </div>
 
             <div class="mt-12 text-center">
@@ -290,24 +325,68 @@
         </div>
     </footer>
 
+    <!-- Floating Back to Top Pill Button -->
+    <button id="backToTopBtn" aria-label="Scroll to top"
+        class="fixed bottom-6 right-6 z-50 bg-primary hover:bg-primary-dark active:scale-95 border border-white/10 hover:border-white/20 w-14 h-7 md:w-16 md:h-8 rounded-full shadow-sm flex items-center justify-center cursor-pointer transition-all duration-300 opacity-0 translate-y-4 pointer-events-none group">
+        <i data-lucide="chevron-up" class="w-5 h-5 stroke-[3] text-white group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
     <script>
         lucide.createIcons();
 
+        const isLocalEnv = window.location.hostname === 'localhost' || 
+                           window.location.hostname === '127.0.0.1' || 
+                           window.location.protocol === 'file:';
+
+        if (isLocalEnv) {
+            document.querySelectorAll('a[href="/"]').forEach(a => a.href = 'index.html');
+            document.querySelectorAll('a[href="/about-us"]').forEach(a => a.href = 'about-us.html');
+            document.querySelectorAll('a[href="/contact-us"]').forEach(a => a.href = 'contact-us.html');
+            document.querySelectorAll('a[href="/faq"]').forEach(a => a.href = 'faq.html');
+            document.querySelectorAll('a[href="/how-to-play"]').forEach(a => a.href = 'how-to-play.html');
+            document.querySelectorAll('a[href="/privacy-policy"]').forEach(a => a.href = 'privacy-policy.html');
+            document.querySelectorAll('a[href="/terms-conditions"]').forEach(a => a.href = 'terms-conditions.html');
+        }
+
         function toggleFaq(button) {
+            const container = button.closest('.space-y-2\\.5') || button.parentElement.parentElement;
             const currentContent = button.nextElementSibling;
             const currentChevron = button.querySelector('.icon-chevron');
             const isCurrentlyOpen = !currentContent.classList.contains('hidden');
 
-            document.querySelectorAll('.icon-chevron').forEach(icon => {
-                icon.classList.remove('rotate-180');
-                const content = icon.closest('button').nextElementSibling;
-                content.classList.add('hidden');
-            });
+            if (container) {
+                container.querySelectorAll('.icon-chevron').forEach(icon => {
+                    icon.classList.remove('rotate-180');
+                    const content = icon.closest('button').nextElementSibling;
+                    if (content) content.classList.add('hidden');
+                });
+            }
 
             if (!isCurrentlyOpen) {
                 currentContent.classList.remove('hidden');
-                currentChevron.classList.add('rotate-180');
+                if (currentChevron) currentChevron.classList.add('rotate-180');
             }
+        }
+
+        // Back to Top Button Logic
+        const backToTopBtn = document.getElementById('backToTopBtn');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 250) {
+                    backToTopBtn.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    backToTopBtn.classList.add('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                } else {
+                    backToTopBtn.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                    backToTopBtn.classList.remove('opacity-100', 'translate-y-0', 'pointer-events-auto');
+                }
+            });
+
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
         }
     </script>
 </body>

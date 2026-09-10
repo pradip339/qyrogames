@@ -1,8 +1,8 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 
 <head>
-    <script>(function(){var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
+    <script>(function(){if(location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')return;var p=location.pathname,l=p.toLowerCase();if(p!==l)location.replace(l+location.search+location.hash);})();</script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>About Us - Qyro Games</title>
@@ -61,6 +61,7 @@
             background-image: radial-gradient(circle at top right, #0f172a, #020617), url('data:image/svg+xml,%3Csvg width="20" height="20" xmlns="http://www.w3.org/2000/svg"%3E%3Ccircle cx="2" cy="2" r="1.5" fill="rgba(255,255,255,0.05)"/%3E%3C/svg%3E');
         }
 
+
         @media (min-width: 768px) {
             body {
                 background-attachment: fixed;
@@ -83,14 +84,14 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(59, 130, 246, 0.8);
         }
-    </style>    <script src="/analytics.js"></script>
+    </style>    <script src="analytics.js"></script>
 </head>
 
 <body class="text-slate-200 min-h-screen flex flex-col antialiased">
 
     <nav class="sticky top-0 z-[100] w-full bg-background/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 decoration-none">
+            <a href="/" class="flex items-center gap-3 no-underline">
                 <span
                     class="text-primary font-extrabold text-3xl tracking-tight drop-shadow-[0_0_10px_rgba(59,130,246,0.5)]">
                     <span class="italic text-white">QYRO</span> GAMES
@@ -99,8 +100,7 @@
         </div>
     </nav>
 
-
-    <main class="flex-1 max-w-4xl mx-auto px-8 md:px-12 py-12 w-full relative z-10">
+    <main class="flex-1 max-w-4xl mx-auto px-6 sm:px-8 md:px-12 py-10 md:py-14 w-full relative z-10">
         <div>
             <h1 class="text-3xl md:text-5xl font-extrabold text-white text-center mb-12 tracking-tight">
                 About Us
@@ -113,10 +113,13 @@
                         <i data-lucide="rocket" class="w-5 h-5 md:w-6 md:h-6 text-primary"></i> Our Mission
                     </h2>
                     <p>
-                        Welcome to Qyro Games! Our core mission is to provide players all around the world with
+                        Welcome to <strong>Qyro Games</strong>! Our mission is to provide players all around the world with
                         instant, high-quality entertainment without the hassle of app downloads, tedious sign-ups, or
                         hidden fees. We believe incredible gaming should be universally accessible, exciting, and
                         absolutely free for everyone.
+                    </p>
+                    <p class="mt-4">
+                        By leveraging modern web standards like HTML5, Canvas, and WebGL, we bring the native app experience directly into your web browser without consuming device storage.
                     </p>
                 </section>
 
@@ -126,11 +129,33 @@
                         <i data-lucide="gamepad-2" class="w-5 h-5 md:w-6 md:h-6 text-primary"></i> The Experience
                     </h2>
                     <p>
-                        Built passionately with cutting-edge HTML5 technology, Qyro Games features a stunning, premium
+                        Built passionately with cutting-edge web technology, Qyro Games features a stunning, premium
                         glassy interface that looks and feels exactly like a native phone application. Whether you are
                         leaning back and playing on a massive desktop monitor or grabbing a quick session on your mobile
                         phone, our platform is deeply optimized to deliver buttery-smooth performance, crystal-clear
                         graphics, and flawlessly responsive controls.
+                    </p>
+                    <p class="mt-4">
+                        Our growing catalog spans diverse game genres tailored to satisfy every kind of gamer:
+                    </p>
+                    <ul class="mt-3 space-y-2 list-disc list-inside text-slate-300 text-sm md:text-base">
+                        <li><strong>Brain &amp; Logic Puzzles:</strong> Challenge your mind with color sorting, liquid puzzles, memory trainers, and trivia quizzes.</li>
+                        <li><strong>Classic Arcade Action:</strong> Relive the golden age with bubble shooters, block cutters, and neon racers.</li>
+                        <li><strong>Fast Reflex &amp; Agility:</strong> Test your reflexes with fruit slicing, tower building, and endless jumping.</li>
+                        <li><strong>Strategy &amp; Board Games:</strong> Enjoy quick, friendly battles with classic logic games like Tic Tac Toe.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2
+                        class="text-lg md:text-2xl font-bold text-white mb-4 border-b border-white/10 pb-2 flex items-center gap-3">
+                        <i data-lucide="shield-check" class="w-5 h-5 md:w-6 md:h-6 text-primary"></i> Quality, Safety &amp; Fair Play
+                    </h2>
+                    <p>
+                        We take user trust very seriously. Every game hosted on Qyro Games is rigorously tested for responsiveness, fast loading speed, and family-safe content. We strictly reject malicious code, intrusive pop-ups, and deceptive interface designs.
+                    </p>
+                    <p class="mt-4">
+                        To keep our gaming catalog 100% free for everyone, we display standard, non-intrusive digital advertisements. We maintain a clean balance so that ads never interfere with your gameplay immersion or screen controls.
                     </p>
                 </section>
 
@@ -140,15 +165,9 @@
                         <i data-lucide="users" class="w-5 h-5 md:w-6 md:h-6 text-primary"></i> Designed For The Players
                     </h2>
                     <p>
-                        Our beautiful library of games spans across multiple genres—from intense action adventures and
-                        mind-bending puzzle challenges to relaxing casual experiences. We are constantly expanding and
-                        updating our collection with fresh titles and refining our user experience based directly on
-                        community feedback.
-                    </p>
-                    <p class="mt-4">
                         We genuinely respect your time and your privacy. That is why Qyro Games requires absolutely
                         zero registration to instantly play. Just click a game tile, and you are immediately immersed in
-                        the action.
+                        the action. Your high scores and progress are saved directly in your browser without tracking personal data.
                     </p>
                 </section>
 
@@ -176,7 +195,6 @@
         </div>
     </main>
 
-
     <footer id="footerContent"
         class="bg-background/90 backdrop-blur-md border-t border-white/10 mt-auto relative z-10 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-4 py-8 md:py-12">
@@ -193,7 +211,6 @@
                     </p>
                 </div>
 
-
                 <div>
                     <h4 class="text-lg font-bold text-white mb-5 border-b border-white/10 pb-2 inline-block">Company
                     </h4>
@@ -207,7 +224,6 @@
                     </ul>
                 </div>
 
-
                 <div>
                     <h4 class="text-lg font-bold text-white mb-5 border-b border-white/10 pb-2 inline-block">Support
                     </h4>
@@ -218,10 +234,8 @@
                         <li><a href="/how-to-play"
                                 class="hover:text-primary hover:translate-x-1 inline-block transition-transform duration-300">How
                                 to Play</a></li>
-
                     </ul>
                 </div>
-
 
                 <div>
                     <h4 class="text-lg font-bold text-white mb-5 border-b border-white/10 pb-2 inline-block">Legal</h4>
@@ -231,7 +245,7 @@
                                 Policy</a></li>
                         <li><a href="/terms-conditions"
                                 class="hover:text-primary hover:translate-x-1 inline-block transition-transform duration-300">Terms
-                                & Conditions</a></li>
+                                &amp; Conditions</a></li>
                     </ul>
                 </div>
             </div>
@@ -244,8 +258,47 @@
         </div>
     </footer>
 
+    <!-- Floating Back to Top Pill Button -->
+    <button id="backToTopBtn" aria-label="Scroll to top"
+        class="fixed bottom-6 right-6 z-50 bg-primary hover:bg-primary-dark active:scale-95 border border-white/10 hover:border-white/20 w-14 h-7 md:w-16 md:h-8 rounded-full shadow-sm flex items-center justify-center cursor-pointer transition-all duration-300 opacity-0 translate-y-4 pointer-events-none group">
+        <i data-lucide="chevron-up" class="w-5 h-5 stroke-[3] text-white group-hover:-translate-y-0.5 transition-transform"></i>
+    </button>
+
     <script>
-        lucide.createIcons();
+        document.addEventListener("DOMContentLoaded", () => {
+            lucide.createIcons();
+
+            const isLocalEnv = window.location.hostname === 'localhost' || 
+                               window.location.hostname === '127.0.0.1' || 
+                               window.location.protocol === 'file:';
+
+            if (isLocalEnv) {
+                document.querySelectorAll('a[href="/"]').forEach(a => a.href = 'index.html');
+                document.querySelectorAll('a[href="/about-us"]').forEach(a => a.href = 'about-us.html');
+                document.querySelectorAll('a[href="/contact-us"]').forEach(a => a.href = 'contact-us.html');
+                document.querySelectorAll('a[href="/faq"]').forEach(a => a.href = 'faq.html');
+                document.querySelectorAll('a[href="/how-to-play"]').forEach(a => a.href = 'how-to-play.html');
+                document.querySelectorAll('a[href="/privacy-policy"]').forEach(a => a.href = 'privacy-policy.html');
+                document.querySelectorAll('a[href="/terms-conditions"]').forEach(a => a.href = 'terms-conditions.html');
+            }
+
+            const backToTopBtn = document.getElementById("backToTopBtn");
+            if (backToTopBtn) {
+                window.addEventListener("scroll", () => {
+                    if (window.scrollY > 300) {
+                        backToTopBtn.classList.remove("opacity-0", "translate-y-4", "pointer-events-none");
+                        backToTopBtn.classList.add("opacity-100", "translate-y-0");
+                    } else {
+                        backToTopBtn.classList.add("opacity-0", "translate-y-4", "pointer-events-none");
+                        backToTopBtn.classList.remove("opacity-100", "translate-y-0");
+                    }
+                }, { passive: true });
+
+                backToTopBtn.addEventListener("click", () => {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                });
+            }
+        });
     </script>
 </body>
 
