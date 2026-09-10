@@ -7,7 +7,7 @@
         var s = document.createElement('script');
         s.async = true;
         s.src = 'https://www.googletagmanager.com/gtag/js?id=G-D7TBFXEC4B';
-        document.head.appendChild(s);
+        (document.head || document.documentElement).appendChild(s);
 
         window.dataLayer = window.dataLayer || [];
         function gtag() { dataLayer.push(arguments); }
